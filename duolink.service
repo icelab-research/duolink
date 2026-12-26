@@ -1,0 +1,11 @@
+[Unit]
+Description=duolink connection merging relay (unix socket only)
+
+[Service]
+ExecStart=%h/.local/bin/duolink server
+Restart=always
+RestartSec=2
+MemoryMax=2G
+
+[Install]
+WantedBy=default.target

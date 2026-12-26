@@ -1,0 +1,8 @@
+/duolink
+/dist/
+.DS_Store
+
+# agent rules stay local
+/AGENTS.md
+/CLAUDE.md
+/agents/
