@@ -17,7 +17,23 @@ import (
 
 const pacURL = "http://" + statusAddr + "/proxy.pac"
 
-var services = []string{"Wi-Fi", "iPhone USB"}
+// enabledServices returns every enabled macOS network service (including VPNs like Tailscale,
+// which can otherwise override the global scutil --proxy setting).
+func enabledServices() []string {
+	out, err := networksetup("-listallnetworkservices")
+	if err != nil {
+		return []string{"Wi-Fi", "iPhone USB", "Tailscale"}
+	}
+	var svcs []string
+	for line := range strings.Lines(out) {
+		s := strings.TrimSpace(line)
+		if s == "" || strings.HasPrefix(s, "An asterisk") || strings.HasPrefix(s, "*") {
+			continue
+		}
+		svcs = append(svcs, s)
+	}
+	return svcs
+}
 
 func networksetup(args ...string) (string, error) {
 	out, err := exec.Command("/usr/sbin/networksetup", args...).CombinedOutput()
@@ -39,7 +55,7 @@ func turnOn() error {
 		return errors.New("no links are up, so nothing was changed; try: duolink status")
 	}
 	saved := map[string]savedProxy{}
-	for _, svc := range services {
+	for _, svc := range enabledServices() {
 		out, err := networksetup("-getautoproxyurl", svc)
 		if err != nil {
 			continue

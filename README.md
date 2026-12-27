@@ -4,7 +4,7 @@ Merges a Mac's Wi-Fi and a USB-tethered iPhone into one connection, using your o
 
 ## Status
 
-Early. Tested: merging over simulated links, losing a link mid-upload, and real uploads over Wi-Fi alone. **Not yet tested:** merging with a real iPhone, and `duolink on` / `off`.
+Early. Tested with real uploads over Wi-Fi + USB-tethered iPhone (single upload merged from 6.1 Mbps Wi-Fi + 6.9 Mbps iPhone to 14.9 Mbps), link failover mid-upload, and `duolink on` / `off` alongside Tailscale.
 
 ## How it works
 
@@ -32,7 +32,8 @@ apps -> SOCKS proxy on the Mac -> Wi-Fi  (ssh) -\
 
 ## Use
 
-Connect the iPhone by USB with Personal Hotspot on and its own Wi-Fi off. Keep the Mac on Wi-Fi.
+1. Connect the iPhone by USB with **Personal Hotspot** on and its own Wi-Fi off. Keep the Mac on Wi-Fi.
+2. On the Mac, open **System Settings → Network → iPhone USB** and turn off **Disable unless needed** (macOS enables this by default and keeps the iPhone USB interface down whenever Wi-Fi is connected).
 
 | Command | What it does |
 |---|---|
